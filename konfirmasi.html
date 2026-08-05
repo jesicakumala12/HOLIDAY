@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Pemesanan Tiket - JustFriends Travel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Bigshot+One&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Print styling to hide header, buttons, and footer, only printing the ticket card */
+        @media print {
+            body {
+                background-color: white;
+                color: black;
+            }
+
+            .app-header,
+            .action-buttons,
+            .app-footer,
+            .section-title {
+                display: none !important;
+            }
+
+            .container {
+                padding: 0;
+                margin: 0;
+                max-width: 100%;
+            }
+
+            .ticket-wrapper {
+                padding: 0;
+            }
+
+            .boarding-pass {
+                box-shadow: none;
+                border: 2px solid #000;
+                max-width: 100%;
+            }
+
+            .ticket-header {
+                background-color: #0284c7 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="app-header" id="main-header">
+        <div class="logo" id="brand-logo">
+            <span class="logo-accent">Just</span>Friends Travel
+        </div>
+        <nav class="nav-links" id="main-nav">
+            <a href="index.html" id="nav-home-link">Beranda</a>
+            <a href="index.html#jadwal" id="nav-jadwal-link">Jadwal</a>
+            <a href="index.html#pesan" id="nav-pesan-link">Pesan Tiket</a>
+        </nav>
+    </header>
+
+    <main class="container" id="main-content">
+        <div class="section-title">
+            <h3>Konfirmasi Tiket Anda</h3>
+            <p>Simpan tiket ini untuk ditunjukkan kepada petugas saat keberangkatan</p>
+        </div>
+
+        <div class="ticket-wrapper">
+            <article class="boarding-pass" id="boarding-pass-card">
+                <header class="ticket-header">
+                    <h2>E-TICKET BOARDING PASS</h2>
+                    <p>JustFriends Travel &bull; Perjalanan Nyaman & Aman</p>
+                </header>
+
+                <div class="ticket-body">
+                    <div class="ticket-row">
+                        <div>
+                            <div class="ticket-label">Nama Penumpang</div>
+                            <div class="ticket-value" id="pass-name">-</div>
+                        </div>
+                        <div>
+                            <div class="ticket-label">Kode Booking</div>
+                            <div class="ticket-value ticket-id" id="pass-code">-</div>
+                        </div>
+                    </div>
+
+                    <div class="ticket-row">
+                        <div>
+                            <div class="ticket-label">Rute Perjalanan</div>
+                            <div class="ticket-value" id="pass-route">-</div>
+                        </div>
+                        <div>
+                            <div class="ticket-label">Waktu Keberangkatan</div>
+                            <div class="ticket-value" id="pass-time">-</div>
+                        </div>
+                    </div>
+
+                    <div class="ticket-row">
+                        <div>
+                            <div class="ticket-label">Jumlah Penumpang</div>
+                            <div class="ticket-value" id="pass-count">-</div>
+                        </div>
+                        <div>
+                            <div class="ticket-label">Nomor Kursi</div>
+                            <div class="ticket-value" id="pass-seats" style="color: #0284c7; font-weight: 700;">-</div>
+                        </div>
+                    </div>
+
+                    <div class="ticket-row">
+                        <div>
+                            <div class="ticket-label">Total Pembayaran</div>
+                            <div class="ticket-value" id="pass-price" style="color: #0284c7; font-weight: 700;">-</div>
+                        </div>
+                        <div>
+                            <div class="ticket-label">Status Tiket</div>
+                            <div class="ticket-value" style="color: #16a34a;">Lunas / Terkonfirmasi</div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="qr-section">
+                        <div class="qr-code-wrapper">
+                            <img id="qr-image" src="" alt="QR Code Boarding Pass">
+                        </div>
+                        <div class="ticket-footer-note">
+                            <strong>Tunjukkan QR Code di atas kepada petugas pintu masuk.</strong>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 5px;">Scan untuk memvalidasi manifes
+                            penumpang secara digital.</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="action-buttons">
+            <a href="index.html" class="btn-secondary" id="btn-back">Kembali ke Beranda</a>
+            <button onclick="window.print()" class="btn-submit" id="btn-print"
+                style="width: auto; padding: 0.85rem 2rem;">Cetak Tiket / Simpan PDF</button>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 JustFriends Travel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Extract URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const nama = urlParams.get('nama') || 'Penumpang';
+        const rute = urlParams.get('rute') || 'Solo - Banyuwangi';
+        const jumlah = parseInt(urlParams.get('jumlah')) || 1;
+
+        // Generate dynamic mock data
+        // Generate random Booking ID
+        const bookingId = 'JFT-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+
+        // Route mapping from index.html
+        const routeData = {
+            'Solo - Banyuwangi': { waktu: '08:00 WIB', harga: 180000 },
+            'Solo - Bandung': { waktu: '19:00 WIB', harga: 220000 },
+            'Surabaya - Jakarta': { waktu: '18:00 WIB', harga: 175000 },
+            'Semarang - Yogyakarta': { waktu: '09:00 WIB', harga: 150000 },
+            'Yogyakarta - Bandung': { waktu: '06:00 WIB', harga: 180000 },
+            'Cianjur - Jakarta': { waktu: '11:00 WIB', harga: 180000 },
+            'Jakarta - Banyuwangi': { waktu: '07:00 WIB', harga: 180000 }
+        };
+
+        const matchedRoute = routeData[rute] || { waktu: '08:00 WIB', harga: 180000 };
+        const waktu = matchedRoute.waktu;
+        const totalHarga = matchedRoute.harga * jumlah;
+
+        // Generate Seat Numbers (e.g. 12A, 12B, 12C depending on count)
+        const rowNum = Math.floor(Math.random() * 10) + 3; // rows 3 to 12
+        const seatLetters = ['A', 'B', 'C', 'D'];
+        let seats = [];
+        for (let i = 0; i < jumlah; i++) {
+            seats.push(`${rowNum}${seatLetters[i % 4]}`);
+        }
+        const seatString = seats.join(', ');
+
+        // Update HTML elements
+        document.getElementById('pass-name').textContent = nama;
+        document.getElementById('pass-code').textContent = bookingId;
+        document.getElementById('pass-route').textContent = rute;
+        document.getElementById('pass-time').textContent = waktu;
+        document.getElementById('pass-count').textContent = `${jumlah} Tiket`;
+        document.getElementById('pass-seats').textContent = seatString;
+        document.getElementById('pass-price').textContent = 'Rp ' + totalHarga.toLocaleString('id-ID');
+
+        // Generate QR code content
+        const qrData = `BOOKING_ID:${bookingId}|NAME:${nama}|ROUTE:${rute}|SEATS:${seatString}|STATUS:CONFIRMED`;
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(qrData)}&color=0284c7&margin=10`;
+        document.getElementById('qr-image').src = qrUrl;
+
+        // Function to create animated floating stars background
+        function createStars() {
+            const container = document.createElement('div');
+            container.id = 'stars-container';
+            document.body.appendChild(container);
+
+            const starCount = 30; // Fewer stars on confirmation page to keep it clean
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerHTML = '★';
+                
+                const size = Math.random() * 25 + 20; // random size between 20px and 45px
+                star.style.fontSize = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                
+                star.style.animationDelay = `${Math.random() * 8}s, ${Math.random() * 4}s`;
+                star.style.animationDuration = `${Math.random() * 12 + 10}s, ${Math.random() * 2 + 1}s`;
+                
+                container.appendChild(star);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', createStars);
+    </script>
+</body>
+
+</html>

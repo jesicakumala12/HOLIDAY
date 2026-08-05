@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JustFriends Travel - Tiket Bis Online Terpercaya</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Bigshot+One&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="app-header" id="main-header">
+        <div class="logo" id="brand-logo">
+            <span class="logo-accent">Just</span>Friends Travel
+        </div>
+        <nav class="nav-links" id="main-nav">
+            <a href="#jadwal" id="nav-jadwal-link">Jadwal</a>
+            <a href="#pesan" id="nav-pesan-link">Pesan Tiket</a>
+            <a href="#kontak" id="nav-kontak-link">Kontak</a>
+        </nav>
+    </header>
+
+    <main class="container" id="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="grid-pengenalan">
+                <div class="kolom-foto">
+                    <div class="image-wrapper">
+                        <img src="bis.png" alt="Foto Bis Tayo" class="hero-image" id="hero-bus-img">
+                    </div>
+                </div>
+                <div class="kolom-teks">
+                    <span class="badge" id="promo-badge">Perjalanan Aman & Nyaman</span>
+                    <h2 id="main-title">Pemesanan Tiket Bis Online Terpercaya</h2>
+                    <p>
+                        Selamat datang di <strong>JustFriends Travel</strong>. Kami menyediakan perjalanan yang
+                        <em>Aman, Nyaman, dan Tepat Waktu.</em>
+                    </p>
+                    <p class="highlight-text" id="satisfaction-text">
+                        Kepuasan penumpang adalah prioritas utama kami.
+                    </p>
+                    <a href="#pesan" class="btn-primary" id="hero-booking-btn">Pesan Sekarang</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Section -->
+        <section id="jadwal" class="schedule-section">
+            <div class="section-title">
+                <h3>Jadwal Keberangkatan</h3>
+                <p>Pilih rute terbaik untuk perjalanan Anda</p>
+            </div>
+            <div class="table-container">
+                <table class="styled-table" id="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Rute Tujuan</th>
+                            <th>Jam Keberangkatan</th>
+                            <th>Harga Tiket</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td class="rute">Solo &rarr; Banyuwangi</td>
+                            <td><span class="time-badge">08:00 WIB</span></td>
+                            <td class="price">Rp 180.000</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td class="rute">Solo &rarr; Bandung</td>
+                            <td><span class="time-badge">19:00 WIB</span></td>
+                            <td class="price">Rp 220.000</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td class="rute">Surabaya &rarr; Jakarta</td>
+                            <td><span class="time-badge">18:00 WIB</span></td>
+                            <td class="price">Rp 175.000</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td class="rute">Semarang &rarr; Yogyakarta</td>
+                            <td><span class="time-badge">09:00 WIB</span></td>
+                            <td class="price">Rp 150.000</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td class="rute">Yogyakarta &rarr; Bandung</td>
+                            <td><span class="time-badge">06:00 WIB</span></td>
+                            <td class="price">Rp 180.000</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td class="rute">Cianjur &rarr; Jakarta</td>
+                            <td><span class="time-badge">11:00 WIB</span></td>
+                            <td class="price">Rp 180.000</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td class="rute">Jakarta &rarr; Banyuwangi</td>
+                            <td><span class="time-badge">07:00 WIB</span></td>
+                            <td class="price">Rp 180.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Booking Form Section -->
+        <section id="pesan" class="booking-section">
+            <div class="booking-card">
+                <div class="booking-header">
+                    <h3>Formulir Pemesanan Tiket</h3>
+                    <p>Isi data perjalanan Anda dengan lengkap</p>
+                </div>
+                <form id="booking-form" class="booking-form">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap Penumpang</label>
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rute">Rute Perjalanan</label>
+                        <select id="rute" name="rute" required>
+                            <option value="" disabled selected>Pilih rute perjalanan Anda</option>
+                            <option value="Solo - Banyuwangi">Solo - Banyuwangi (08:00 WIB)</option>
+                            <option value="Solo - Bandung">Solo - Bandung (19:00 WIB)</option>
+                            <option value="Surabaya - Jakarta">Surabaya - Jakarta (18:00 WIB)</option>
+                            <option value="Semarang - Yogyakarta">Semarang - Yogyakarta (09:00 WIB)</option>
+                            <option value="Yogyakarta - Bandung">Yogyakarta - Bandung (06:00 WIB)</option>
+                            <option value="Cianjur - Jakarta">Cianjur - Jakarta (11:00 WIB)</option>
+                            <option value="Jakarta - Banyuwangi">Jakarta - Banyuwangi (07:00 WIB)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jumlah">Jumlah Tiket</label>
+                        <input type="number" id="jumlah" name="jumlah" min="1" max="10" placeholder="Contoh: 1"
+                            required>
+                    </div>
+
+                    <button type="submit" id="btn-submit" class="btn-submit">
+                        <span>Pesan Sekarang</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer id="kontak" class="app-footer">
+        <div class="footer-content">
+            <h4>Informasi Tambahan</h4>
+            <p>Kunjungi kami untuk berinteraksi langsung atau menanyakan promo menarik lainnya.</p>
+            <a href="https://www.instagram.com/lvy.kmla?igsh=MTR5bjR0cTRvYWVvcA==" target="_blank"
+                class="instagram-link" id="ig-link">
+                <svg class="instagram-icon" viewBox="0 0 24 24" width="20" height="20">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor"
+                        stroke-width="2"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor"
+                        stroke-width="2"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" fill="none" stroke="currentColor" stroke-width="2">
+                    </line>
+                </svg>
+                Kunjungi Instagram Kami
+            </a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 JustFriends Travel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('booking-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value;
+            const rute = document.getElementById('rute').value;
+            const jumlah = document.getElementById('jumlah').value;
+
+            // Redirect to confirmation page with parameters
+            window.location.href = `konfirmasi.html?nama=${encodeURIComponent(nama)}&rute=${encodeURIComponent(rute)}&jumlah=${encodeURIComponent(jumlah)}`;
+        });
+
+        // Function to create animated floating stars background
+        function createStars() {
+            const container = document.createElement('div');
+            container.id = 'stars-container';
+            document.body.appendChild(container);
+
+            const starCount = 45;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerHTML = '★';
+
+                const size = Math.random() * 25 + 20; // random size between 20px and 45px
+                star.style.fontSize = `${size}px`;
+
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+
+                star.style.animationDelay = `${Math.random() * 8}s, ${Math.random() * 4}s`;
+                star.style.animationDuration = `${Math.random() * 12 + 10}s, ${Math.random() * 2 + 1}s`;
+
+                container.appendChild(star);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', createStars);
+    </script>
+
+</body>
+
+</html>

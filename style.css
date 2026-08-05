@@ -1,0 +1,626 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Bigshot+One&display=swap');
+
+:root {
+    /* Color Palette - Premium Blue */
+    --primary-color: #0284c7;
+    --primary-hover: #0369a1;
+    --primary-light: #e0f2fe;
+    --secondary-color: #38bdf8;
+    --dark-blue: #0f172a;
+    --slate-gray: #475569;
+    --light-blue-bg: #f0f9ff;
+    --white: #ffffff;
+    --card-shadow: 0 10px 30px rgba(2, 132, 199, 0.08);
+    --border-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-blue-bg);
+    color: var(--dark-blue);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Header */
+.app-header {
+    background-color: var(--white);
+    box-shadow: 0 4px 20px rgba(2, 132, 199, 0.05);
+    padding: 1.2rem 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Bigshot One', serif;
+    font-size: 2rem;
+    color: var(--primary-color);
+    letter-spacing: 0.5px;
+}
+
+.logo-accent {
+    color: #0284c7;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--slate-gray);
+    margin-left: 2rem;
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+    padding: 0.2rem 0;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Main Container */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 5%;
+}
+
+/* Hero Section */
+.hero-section {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 3.5rem;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 4rem;
+    border: 1px solid rgba(2, 132, 199, 0.05);
+}
+
+.grid-pengenalan {
+    display: grid;
+    grid-template-columns: 1.2fr 1.8fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.kolom-foto {
+    display: flex;
+    justify-content: center;
+}
+
+.image-wrapper {
+    position: relative;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 12px 24px rgba(2, 132, 199, 0.12);
+    border: 3px solid var(--white);
+    background-color: var(--primary-light);
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.hero-image:hover {
+    transform: scale(1.06);
+}
+
+.kolom-teks h2 {
+    font-size: 2.2rem;
+    color: var(--dark-blue);
+    margin-top: 0.75rem;
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.badge {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.highlight-text {
+    font-style: italic;
+    color: var(--primary-hover);
+    font-weight: 500;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 1.2rem;
+    margin: 1.5rem 0;
+    background-color: var(--primary-light);
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+}
+
+/* Schedule Section */
+.schedule-section {
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.section-title h3 {
+    font-size: 2rem;
+    color: var(--dark-blue);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.section-title p {
+    color: var(--slate-gray);
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.table-container {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(2, 132, 199, 0.05);
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+.styled-table th {
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: left;
+    padding: 1.4rem;
+    font-weight: 600;
+}
+
+.styled-table td {
+    padding: 1.4rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.styled-table tbody tr {
+    transition: var(--transition);
+}
+
+.styled-table tbody tr:hover {
+    background-color: var(--primary-light);
+}
+
+.rute {
+    font-weight: 600;
+    color: var(--dark-blue);
+}
+
+.time-badge {
+    background-color: #f1f5f9;
+    color: var(--dark-blue);
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.price {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* Booking Section */
+.booking-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4rem;
+}
+
+.booking-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 3rem;
+    box-shadow: var(--card-shadow);
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid rgba(2, 132, 199, 0.05);
+}
+
+.booking-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.booking-header h3 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--dark-blue);
+    font-weight: 700;
+}
+
+.booking-header p {
+    color: var(--slate-gray);
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+}
+
+.form-group {
+    margin-bottom: 1.8rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: var(--dark-blue);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.9rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition);
+    box-sizing: border-box;
+    background-color: var(--white);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+}
+
+/* Boarding Pass / Confirmation Card */
+.ticket-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0 3rem 0;
+}
+
+.boarding-pass {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    width: 100%;
+    max-width: 600px;
+    border: 1px solid rgba(2, 132, 199, 0.05);
+}
+
+.ticket-header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 2.2rem;
+    text-align: center;
+    position: relative;
+}
+
+.ticket-header h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.ticket-header p {
+    margin: 0.5rem 0 0 0;
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+
+.ticket-body {
+    padding: 2.5rem;
+}
+
+.ticket-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.ticket-label {
+    font-size: 0.85rem;
+    color: var(--slate-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+}
+
+.ticket-value {
+    font-size: 1.05rem;
+    color: var(--dark-blue);
+    font-weight: 600;
+}
+
+.divider {
+    border-top: 2px dashed #e2e8f0;
+    margin: 2rem 0;
+    position: relative;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--light-blue-bg);
+}
+
+.divider::before {
+    left: -35px;
+}
+
+.divider::after {
+    right: -35px;
+}
+
+.qr-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.qr-code-wrapper {
+    background-color: var(--light-blue-bg);
+    padding: 1.2rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+    border: 1px solid rgba(2, 132, 199, 0.1);
+}
+
+.qr-code-wrapper img {
+    display: block;
+    width: 160px;
+    height: 160px;
+}
+
+.ticket-id {
+    font-family: monospace;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    background-color: var(--primary-light);
+    padding: 0.3rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    justify-content: center;
+}
+
+.btn-secondary {
+    display: inline-block;
+    background-color: var(--light-blue-bg);
+    color: var(--primary-color);
+    padding: 0.85rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    border: 2px solid var(--primary-color);
+    box-sizing: border-box;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-light);
+}
+
+.ticket-footer-note {
+    font-size: 0.85rem;
+    color: var(--slate-gray);
+    margin-top: 0.5rem;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+}
+
+/* Footer */
+.app-footer {
+    background-color: #0f172a;
+    color: #94a3b8;
+    padding: 4.5rem 5% 2rem 5%;
+    text-align: center;
+}
+
+.footer-content h4 {
+    color: var(--white);
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.instagram-link {
+    display: inline-flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.instagram-link:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.instagram-icon {
+    margin-right: 0.6rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 2rem;
+    font-size: 0.9rem;
+}
+
+/* Responsive Grid */
+@media (max-width: 768px) {
+    .grid-pengenalan {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2.5rem;
+    }
+    
+    .hero-section {
+        padding: 2rem;
+    }
+
+    .kolom-teks h2 {
+        font-size: 1.8rem;
+    }
+    
+    .highlight-text {
+        border-left: none;
+        border-top: 2px solid var(--primary-color);
+        border-bottom: 2px solid var(--primary-color);
+        padding: 1rem 0;
+        border-radius: 0;
+    }
+    
+    .app-header {
+        flex-direction: column;
+        gap: 1.2rem;
+        padding: 1.5rem 5%;
+    }
+    
+    .nav-links a {
+        margin: 0 1rem;
+    }
+}
+
+/* Animated Stars Background */
+#stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: var(--secondary-color);
+    line-height: 1;
+    opacity: 0;
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+    animation: float-star linear infinite, twinkle-star ease-in-out infinite alternate;
+    user-select: none;
+}
+
+@keyframes float-star {
+    0% {
+        transform: translateY(105vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes twinkle-star {
+    from {
+        opacity: 0.2;
+        filter: brightness(0.8);
+    }
+    to {
+        opacity: 0.8;
+        filter: brightness(1.5);
+    }
+}
